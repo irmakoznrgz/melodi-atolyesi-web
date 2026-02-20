@@ -1,5 +1,9 @@
 # 🎶 Melodi Atölyesi
 
+[![Netlify Status](https://img.shields.io/badge/Durum-Canlı_Yayında-success?style=for-the-badge&logo=github)](https://irmakoznrgz.github.io/melodi-atolyesi-web/)
+
+ **[Web Sitesini Canlı Görüntülemek İçin Buraya Tıklayın](https://irmakoznrgz.github.io/melodi-atolyesi-web/)** 
+
 Bu proje, HTML ve CSS kullanarak sıfırdan geliştirdiğim ilk web tasarımı projemdir. Modern web standartlarına uygun, tek sayfa (single-page) yapısında bir müzik aletleri e-ticaret vitrini arayüzüdür.
 
 ##  Projedeki Özellikler
