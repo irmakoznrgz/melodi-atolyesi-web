@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürünlerimiz - Melodi Atölyesi</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎶</text></svg>">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FFF0F5;
+            font-family: Georgia, serif;
+            color: #1a365d;
+        }
+
+        .ust-menu {
+            background-color: #efd7df;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 15px 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            z-index: 10;
+        }
+
+        .ust-menu nav {
+            margin-left: 50px;
+        }
+
+        .ust-menu h1 {
+            margin: 0;
+            font-size: 30px;
+            font-family: cursive;
+            color: #1a365d;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .alt-baslik {
+            display: block;
+            margin-left: 40px;
+            font-size: 26px;
+        }
+
+        .ust-menu nav a {
+            color: #2b2c2c;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 18px;
+            font-family: cursive;
+            transition: color 0.3s ease;
+        }
+
+        .ust-menu nav a:hover {
+            color:#ff6b9e
+        }
+
+        .arama-kutusu {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .arama-kutusu input {
+            padding: 10px 15px;
+            border: 2px solid #e9a2bd;
+            border-radius: 20px 0 0 20px;
+            outline: none;
+            font-size: 15px;
+            width: 350px;
+            background-color: #fffafc;
+            color: #4a6583;
+        }
+
+        .arama-kutusu button {
+            padding: 10px 20px;
+            background-color: #ff6b9e;
+            color: white;
+            border: 2px solid #ff6b9e;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .arama-kutusu button:hover {
+            background-color: #e9a2bd;
+            border-color: #e9a2bd;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 40px auto 20px auto;
+            color: #4a6583;
+            font-size: 32px;
+        }
+
+        .baslik-cizgisi {
+            width: 400px;
+            border: 0;
+            border-top: 3px solid #e9a2bd;
+            margin: 10px auto 40px auto;
+        }
+
+        .urun-katalogu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+            padding: 0 20px;
+        }
+
+        .urun {
+            background-color: #efd7df;
+            border-radius: 20px;
+            padding: 20px 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            width: 240px;
+            box-sizing: border-box;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .urun:hover {
+            transform: translateY(-12px);
+            background-color: #fce8fc;
+            border: 2px solid #ff6b9e;
+            box-shadow: 0 0 15px rgba(255, 107, 158, 0.6),
+                        0 0 30px rgba(255, 107, 158, 0.4),
+                        inset 0 0 10px rgba(255, 107, 158, 0.2);
+        }
+
+        .urun img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .urun:hover img {
+            transform: scale(1.08);
+        }
+
+        .urun-bilgi {
+            text-align: center;
+            width: 100%;
+        }
+
+        .urun h3 {
+            color: #1a365d;
+            font-size: 18px;
+            margin: 0 0 10px 0;
+        }
+
+        .fiyat {
+            color: #ff6b9e;
+            font-size: 22px;
+            font-weight: bold;
+            font-family: sans-serif;
+            margin-bottom: 15px;
+        }
+        
+    </style>
+</head>
+<body>
+    <header class="ust-menu">
+    <h1>🎶Müzik<br><span class="alt-baslik">Atölyesi</span></h1>
+    <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html">Ürünlerimiz</a>
+        <a href="index.html#hakkimizda">Hakkımızda</a>
+        <a href="index.html#iletisim">İletişim</a>
+    </nav>
+
+    <div class="arama-kutusu">
+        <input type="text" id="aramaInput" onkeyup="canliArama()" placeholder="Aramak istediğiniz ürünü yazınız">
+        <button>Ara</button>
+    </div>
+    </header>
+
+    <section>
+        <h2>Tüm Ürünlerimiz</h2>
+        <hr class="baslik-cizgisi">
+
+        <div class="urun-katalogu">
+
+            <div class="urun">
+                <img src="img/gitar.png" alt="Klasik Gitar">
+                <div class="urun-bilgi">
+                    <h3>Klasik Gitar</h3>
+                    <div class="fiyat">3.168 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/akustik_gitar.png" alt="Akustik Gitar">
+                <div class="urun-bilgi">
+                    <h3>Akustik Gitar</h3>
+                    <div class="fiyat">4.200 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/bas_gitar.png" alt="Bas Gitar">
+                <div class="urun-bilgi">
+                    <h3>Bas Gitar</h3>
+                    <div class="fiyat">6.200 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/elektro_gitar.png" alt="Elektro Gitar">
+                <div class="urun-bilgi">
+                    <h3>Elektro Gitar</h3>
+                    <div class="fiyat">11.000 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/piyano.png" alt="Piyano">
+                <div class="urun-bilgi">
+                    <h3>Piyano</h3>
+                    <div class="fiyat">65.000 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/davul.png" alt="Bateri (Davul)">
+                <div class="urun-bilgi">
+                    <h3>Bateri Seti</h3>
+                    <div class="fiyat">51.000 ₺</div>
+                </div>
+            </div><div class="urun">
+                <img src="img/keman.png" alt="Keman">
+                <div class="urun-bilgi">
+                    <h3>Keman</h3>
+                    <div class="fiyat">5.600 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/saksafon.png" alt="Saksafon">
+                <div class="urun-bilgi">
+                    <h3>Saksafon</h3>
+                    <div class="fiyat">33.440 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/cello.png" alt="Çello">
+                <div class="urun-bilgi">
+                    <h3>Çello</h3>
+                    <div class="fiyat">24.200 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/arp.png" alt="Arp">
+                <div class="urun-bilgi">
+                    <h3>Arp</h3>
+                    <div class="fiyat">45.000 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/klarnet.png" alt="Klarnet">
+                <div class="urun-bilgi">
+                    <h3>Klarnet</h3>
+                    <div class="fiyat">12.300 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/trompet.png" alt="Trompet">
+                <div class="urun-bilgi">
+                    <h3>Trompet</h3>
+                    <div class="fiyat">14.800 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/flüt.png" alt="Flüt">
+                <div class="urun-bilgi">
+                    <h3>Flüt</h3>
+                    <div class="fiyat">9.600 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/ney.png" alt="Ney">
+                <div class="urun-bilgi">
+                    <h3>Ney</h3>
+                    <div class="fiyat">2.400 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/ukulele.png" alt="Ukulele">
+                <div class="urun-bilgi">
+                    <h3>Ukulele</h3>
+                    <div class="fiyat">5.300 ₺</div>
+                </div>
+            </div>
+            <div class="urun">
+                <img src="img/bongo_davul.png" alt="Bongo Davul">
+                <div class="urun-bilgi">
+                    <h3>Bongo Davul</h3>
+                    <div class="fiyat">4.000 ₺</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function canliArama() {
+            let arananKelime = document.getElementById('aramaInput').value.toLocaleLowerCase('tr-TR');
+            
+            let urunler = document.getElementsByClassName('urun');
+
+            for (let i = 0; i < urunler.length; i++) {
+                let urunIsmi = urunler[i].getElementsByTagName('h3')[0].innerText.toLocaleLowerCase('tr-TR');
+
+                if (urunIsmi.includes(arananKelime)) {
+                    urunler[i].style.display = ""; 
+                } else {
+                    urunler[i].style.display = "none"; 
+                }
+            }
+        }
+    </script>
+</body>
+</html>

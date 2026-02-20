@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melodi Atölyesi</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎶</text></svg>">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FFF0F5;
+            font-family: Georgia, serif;
+            color: #1a365d;
+        }
+
+        .ust-menu {
+            background-color: #efd7df;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 15px 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            z-index: 10;
+        }
+
+        .ust-menu nav {
+            margin-left: 50px;
+        }
+
+        .ust-menu h1 {
+            margin: 0;
+            font-size: 30px;
+            font-family: cursive;
+            color: #1a365d;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .alt-baslik {
+            display: block;
+            margin-left: 40px;
+            font-size: 26px;
+        }
+
+        .ust-menu nav a {
+            color: #2b2c2c;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 18px;
+            font-family: cursive;
+            transition: color 0.3s ease;
+        }
+
+        .ust-menu nav a:hover {
+            color:#ff6b9e
+        }
+
+        h2 {
+            text-align: left;
+            max-width: 1120px;
+            margin: 40px auto 20px auto;
+            padding-left: 10px;
+            color: #4a6583;
+        }
+
+        .baslik-cizgisi {
+            width: 1120px;
+            border: 0;
+            border-top: 3px solid  #e9a2bd;
+            margin: 10px auto 40px auto;
+        }
+
+        .otomatik-kutu {
+            max-width: 1120px;
+            margin: 0 auto; 
+            overflow: hidden;
+            padding: 30px 0;
+        }
+
+        .kayan-bant {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 20px;
+            -ms-overflow-style: none;
+            scrollbar-width: none; 
+        }
+            
+
+        .kayan-bant::-webkit-scrollbar {
+            display: none;
+        }
+
+        .urun {
+            background-color: #efd7df;
+            border-radius: 30px;
+            padding: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            width: 300px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        .urun:hover {
+            transform: translateY(-12px);
+            background-color: #fce8f0;
+            border: 2px solid #ff6b9e;
+            box-shadow: 0 0 15px rgba(255, 107, 158, 0.6),
+                        0 0 30px rgba(255, 107, 158, 0.4),
+                        inset 0 0 10px rgba(255, 107, 158, 0.2);
+        }
+
+        .urun h3 {
+            color: #4a6583;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .urun img {
+            width: 100%;
+            height: auto;
+        }
+
+        .bolum-cizgisi {
+            width: 1120px;
+            border: 0;
+            border-top: 3px solid  #e9a2bd;
+            margin: 40px auto 40px auto;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .alt-bolum {
+            max-width: 1120px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .cizgili-baslik {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #4a6583;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .cizgili-baslik::before,
+        .cizgili-baslik::after {
+            content: '';
+            flex: 1;
+            border-bottom: 2px solid #4a6583;
+            margin: 0 20px;
+            max-width: 100px;
+        }
+
+        .hakkizmizda-metin {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #4a6583;
+        }
+
+        .iletisim-kutusu {
+            background-color:  #efd7df;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            text-align: left;
+            color: #4a6583;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .iletisim-kutusu p {
+            margin: 10px 0;
+            border-bottom: 1px dashed #e9a2bd;
+            padding-bottom: 10px;
+        }
+
+        .iletisim-kutusu p:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        } 
+
+    </style>
+</head>
+<body>
+   <header class="ust-menu">
+    <h1>🎶Müzik<br><span class="alt-baslik">Atölyesi</span></h1>
+    <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html">Ürünlerimiz</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#iletisim">İletişim</a>
+    </nav>
+
+   </header>
+
+    <section>
+        <h2>Popüler Müzik Aletleri</h2>
+        <hr class="baslik-cizgisi">
+
+        <div class="otomatik-kutu">
+            <div class="kayan-bant" id="vitrin">
+
+                <div class="urun">
+                    <h3>Gitar</h3>
+                    <img src="img/gitar.png" alt="Gitar" width="200">
+                </div>
+                <div class="urun">
+                    <h3>Bateri</h3>
+                    <img src="img/davul.png" alt="Bateri" width="200">
+                </div>
+                <div class="urun">
+                    <h3>Keman</h3>
+                    <img src="img/keman.png" alt="Keman" width="200">
+                </div>
+                <div class="urun">
+                    <h3>Piyano</h3>
+                    <img src="img/piyano.png" alt="Piyano" width="200">
+                </div>
+                <div class="urun">
+                    <h3>Saksafon</h3>
+                    <img src="img/saksafon.png" alt="Saksafon" width="200">
+                </div>
+                <div class="urun">
+                    <h3>Flüt</h3>
+                    <img src="img/flüt.png" alt="Flüt" width="200">
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <hr class="bolum-cizgisi">
+
+    <section id="hakkimizda" class="alt-bolum"> 
+        <h2 class="cizgili-baslik">HAKKIMIZDA</h2>
+        <p class="hakkizda-metin">
+            Melodi Atölyesi olarak, müziğe gönül veren herkese en kaliteli enstrümanları sunmak için buradayız. İster müziğe yeni başlayan bir hevesli, ister yıllarını sahnelere vermiş bir profesyonel olun; aradığınız o kusursuz sesi bulmanıza yardımcı olmak en büyük tutkumuz. Müziğin birleştirici gücüne inanıyor ve sanat yolculuğunuzda size eşlik etmekten mutluluk duyuyoruz.
+        </p>
+    </section>
+
+    <section id="iletisim" class="alt-bolum">
+        <h2 class="cizgili-baslik">BİZİMLE İLETİŞİME GEÇİN</h2>
+        <div class="iletisim-kutusu">
+            <p><strong>📍 Adres:</strong>Sanat Sokak, Melodi Mahallesi No: 9, Kadıköy / İstanbul</p>
+            <p><strong>📞 Telefon:</strong>+90 (222) 222 22 22</p>
+            <p><strong>📧 E-Posta:</strong>infomuzik@gmail.com</p>
+        </div>
+    </section>
+
+    <script>
+        const vitrin = document.getElementById('vitrin');
+        setInterval(() => {
+
+            if(!vitrin.matches(':hover')) {
+
+                const maxKaydirma = vitrin.scrollWidth - vitrin.clientWidth;
+                if (vitrin.scrollLeft >= maxKaydirma - 10) {
+                    vitrin.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    vitrin.scrollBy({ left: 230, behavior: 'smooth' });
+                }
+            }
+        }, 3000);
+    </script>
+
+</body>
+</html>
